@@ -1,0 +1,364 @@
+<script>document.addEventListener('DOMContentLoaded', function() {
+    // Pricing configuration
+    const pricing = {
+        jobType: {
+            'hybrid': 10000,
+            'remote': 5000,
+            'onsite': 20000
+        },
+        experience: {
+            '0-2': 5000,
+            '2-5': 10000,
+            '5-10': 15000,
+            '10+': 20000
+        },
+        skills: {
+            'category-1': 20000, // Core Supply Chain
+            'category-2': 20000, // Oil & Gas
+            'category-3': 20000, // Maritime
+            'category-4': 20000, // Technology
+            'category-5': 20000, // Leadership
+            'category-6': 20000, // Stevedoring
+            'category-7': 20000, // Tanker Vessel
+            'category-8': 20000, // Tanker Truck
+            'category-9': 20000  // Bike Delivery
+        },
+        location: {
+            'africa': 100000,
+            'asia': 300000,
+            'europe': 500000,
+            'north-america': 500000,
+            'south-america': 500000,
+            'australia': 500000
+        },
+        urgency: {
+            '1week': 45000,
+            '2weeks': 40000,
+            '3weeks': 30000,
+            '4weeks': 20000
+        },
+        service: {
+            'interview-only': 10000,
+            'interview-exam': 10000,
+            'shortlist': 10000,
+            'full-service': 30000
+        }
+    };
+
+    // Get form elements
+    const formEls = {
+        jobType: document.getElementById('job-type'),
+        experience: document.getElementById('experience'),
+        continent: document.getElementById('continent'),
+        country: document.getElementById('country'),
+        state: document.getElementById('state'),
+        urgency: document.getElementById('urgency'),
+        email: document.getElementById('company-email'),
+        paystackBtn: document.getElementById('paystackBtn'),
+        totalAmount: document.getElementById('totalAmount'),
+        totalAmountValue: document.getElementById('totalAmountValue'),
+        jobTypePrice: document.getElementById('jobTypePrice'),
+        experiencePrice: document.getElementById('experiencePrice'),
+        skillsPrice: document.getElementById('skillsPrice'),
+        locationPrice: document.getElementById('locationPrice'),
+        urgencyPrice: document.getElementById('urgencyPrice'),
+        servicePrice: document.getElementById('servicePrice'),
+        processingMessage: document.getElementById('processingMessage')
+    };
+
+    // Current prices
+    let currentPrices = {
+        jobType: 0,
+        experience: 0,
+        skills: 0,
+        location: 0,
+        urgency: 0,
+        service: 0
+    };
+
+    // Add skill limit indicators to each category
+    document.querySelectorAll('.skill-category').forEach(category => {
+        const categoryId = category.querySelector('input[type="checkbox"]')?.dataset.category;
+        if (categoryId) {
+            const limitEl = document.createElement('div');
+            limitEl.className = 'skill-limit';
+            limitEl.textContent = '0/3 selected';
+            limitEl.id = `limit-${categoryId}`;
+            category.insertBefore(limitEl, category.firstChild);
+        }
+    });
+
+    // Skill selection with limit enforcement
+    document.querySelectorAll('input[type="checkbox"][name="skills[]"]').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const category = this.dataset.category;
+            const checkedInCategory = document.querySelectorAll(`input[type="checkbox"][data-category="${category}"]:checked`);
+            const limitEl = document.getElementById(`limit-${category}`);
+            
+            if (checkedInCategory.length > 3) {
+                this.checked = false;
+                return;
+            }
+            
+            // Update limit display
+            limitEl.textContent = `${checkedInCategory.length}/3 selected`;
+            limitEl.classList.toggle('reached', checkedInCategory.length >= 3);
+            
+            // Calculate skills price
+            updateSkillsPrice();
+            updateTotal();
+        });
+    });
+
+    // Update skills price based on selected categories
+    function updateSkillsPrice() {
+        const selectedCategories = new Set();
+        document.querySelectorAll('input[type="checkbox"][name="skills[]"]:checked').forEach(cb => {
+            selectedCategories.add(cb.dataset.category);
+        });
+        
+        let skillsPrice = 0;
+        selectedCategories.forEach(cat => {
+            skillsPrice += pricing.skills[`category-${cat}`] || 0;
+        });
+        
+        currentPrices.skills = skillsPrice;
+        formEls.skillsPrice.innerHTML = `<span>Skills (${selectedCategories.size} categories):</span> <span>₦${skillsPrice.toLocaleString()}</span>`;
+    }
+
+    // Update total amount
+    function updateTotal() {
+        const total = Object.values(currentPrices).reduce((sum, price) => sum + price, 0);
+        formEls.totalAmount.textContent = `₦${total.toLocaleString()}`;
+        formEls.totalAmountValue.value = total;
+        
+        // Enable Paystack button if total > 0 and email is valid
+        const emailValid = formEls.email.value.includes('@');
+        formEls.paystackBtn.disabled = total <= 0 || !emailValid;
+    }
+
+    // Event listeners for price changes
+    formEls.jobType.addEventListener('change', function() {
+        const price = pricing.jobType[this.value] || 0;
+        currentPrices.jobType = price;
+        formEls.jobTypePrice.innerHTML = `<span>Job Type (${this.options[this.selectedIndex].text}):</span> <span>₦${price.toLocaleString()}</span>`;
+        updateTotal();
+    });
+
+    formEls.experience.addEventListener('change', function() {
+        const price = pricing.experience[this.value] || 0;
+        currentPrices.experience = price;
+        formEls.experiencePrice.innerHTML = `<span>Experience (${this.options[this.selectedIndex].text}):</span> <span>₦${price.toLocaleString()}</span>`;
+        updateTotal();
+    });
+
+    formEls.continent.addEventListener('change', function() {
+        const price = pricing.location[this.value] || 0;
+        currentPrices.location = price;
+        formEls.locationPrice.innerHTML = `<span>Location (${this.options[this.selectedIndex].text}):</span> <span>₦${price.toLocaleString()}</span>`;
+        updateTotal();
+    });
+
+    formEls.urgency.addEventListener('change', function() {
+        const price = pricing.urgency[this.value] || 0;
+        currentPrices.urgency = price;
+        formEls.urgencyPrice.innerHTML = `<span>Urgency (${this.options[this.selectedIndex].text}):</span> <span>₦${price.toLocaleString()}</span>`;
+        updateTotal();
+    });
+
+    document.querySelectorAll('input[name="selection-process"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            if (this.checked) {
+                const price = pricing.service[this.value] || 0;
+                currentPrices.service = price;
+                const label = document.querySelector(`label[for="${this.id}"]`).textContent;
+                formEls.servicePrice.innerHTML = `<span>Service (${label}):</span> <span>₦${price.toLocaleString()}</span>`;
+                updateTotal();
+            }
+        });
+    });
+
+    // Email validation for Paystack button
+    formEls.email.addEventListener('input', updateTotal);
+
+    // Function to collect all form data
+    function collectFormData() {
+        const formData = new FormData(document.getElementById('quoteForm'));
+        const data = {};
+        
+        // Convert FormData to object
+        formData.forEach((value, key) => {
+            if (data[key]) {
+                if (Array.isArray(data[key])) {
+                    data[key].push(value);
+                } else {
+                    data[key] = [data[key], value];
+                }
+            } else {
+                data[key] = value;
+            }
+        });
+        
+        // Add calculated prices
+        data.pricing_breakdown = {
+            job_type: currentPrices.jobType,
+            experience: currentPrices.experience,
+            skills: currentPrices.skills,
+            location: currentPrices.location,
+            urgency: currentPrices.urgency,
+            service: currentPrices.service,
+            total: parseInt(formEls.totalAmountValue.value)
+        };
+        
+        return data;
+    }
+
+    // Function to send data to XAMPP server
+    async function sendToServer(data) {
+        try {
+            const response = await fetch('http://localhost/talent_request.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            return result;
+        } catch (error) {
+            console.error('Error:', error);
+            return { success: false, error: error.message };
+        }
+    }
+
+    // Modified Paystack payment handler
+    formEls.paystackBtn.addEventListener('click', async function(e) {
+        e.preventDefault();
+        
+        // Show processing message
+        formEls.processingMessage.style.display = 'block';
+        
+        // Collect all form data
+        const formData = collectFormData();
+        
+        // First send data to server
+        const serverResponse = await sendToServer(formData);
+        
+        if (!serverResponse.success) {
+            alert('Error saving your request: ' + (serverResponse.error || 'Unknown error'));
+            formEls.processingMessage.style.display = 'none';
+            return;
+        }
+        
+        // Then proceed with Paystack payment
+        const amount = formEls.totalAmountValue.value * 100; // Convert to kobo
+        const email = formEls.email.value;
+        
+        const handler = PaystackPop.setup({
+            key: 'pk_test_your_paystack_key', // Replace with your Paystack public key
+            email: email,
+            amount: amount,
+            currency: 'NGN',
+            ref: 'TA' + Math.floor(Math.random() * 1000000000 + 1),
+            metadata: {
+                custom_fields: [
+                    {
+                        display_name: "Request ID",
+                        variable_name: "request_id",
+                        value: serverResponse.request_id || 'N/A'
+                    }
+                ]
+            },
+            callback: function(response) {
+                // On successful payment, update the server
+                fetch('http://localhost/update_payment.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        request_id: serverResponse.request_id,
+                        payment_reference: response.reference,
+                        status: 'success'
+                    })
+                }).then(() => {
+                    alert('Payment complete! Reference: ' + response.reference);
+                    window.location.href = 'success.html'; // Redirect to success page
+                });
+            },
+            onClose: function() {
+                // Update server on payment window close
+                fetch('http://localhost/update_payment.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        request_id: serverResponse.request_id,
+                        status: 'cancelled'
+                    })
+                }).then(() => {
+                    formEls.processingMessage.style.display = 'none';
+                    alert('Payment window closed');
+                });
+            }
+        });
+        
+        handler.openIframe();
+    });
+
+    // Location hierarchy (country/state)
+    const countryData = {
+        africa: ['Nigeria', 'South Africa', 'Kenya', 'Ghana', 'Egypt'],
+        asia: ['China', 'India', 'Japan', 'Singapore', 'UAE'],
+        europe: ['UK', 'Germany', 'France', 'Netherlands', 'Spain'],
+        'north-america': ['USA', 'Canada', 'Mexico'],
+        'south-america': ['Brazil', 'Argentina', 'Chile'],
+        australia: ['Australia', 'New Zealand']
+    };
+
+    const stateData = {
+        nigeria: ['Lagos', 'Abuja', 'Rivers', 'Kano', 'Delta'],
+        ghana: ['Accra', 'Kumasi', 'Ashanti', 'Western'],
+        usa: ['California', 'Texas', 'New York', 'Florida'],
+        uk: ['England', 'Scotland', 'Wales', 'Northern Ireland']
+    };
+
+    formEls.continent.addEventListener('change', function() {
+        formEls.country.innerHTML = '<option value="">Select Country</option>';
+        formEls.state.innerHTML = '<option value="">Select State/Region</option>';
+        formEls.state.disabled = true;
+        
+        if (this.value) {
+            formEls.country.disabled = false;
+            countryData[this.value].forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.toLowerCase().replace(' ', '-');
+                option.textContent = country;
+                formEls.country.appendChild(option);
+            });
+        } else {
+            formEls.country.disabled = true;
+        }
+    });
+
+    formEls.country.addEventListener('change', function() {
+        formEls.state.innerHTML = '<option value="">Select State/Region</option>';
+        
+        if (this.value) {
+            formEls.state.disabled = false;
+            const states = stateData[this.value];
+            if (states) {
+                states.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.toLowerCase().replace(' ', '-');
+                    option.textContent = state;
+                    formEls.state.appendChild(option);
+                });
+            }
+        } else {
+            formEls.state.disabled = true;
+        }
+    });
+});

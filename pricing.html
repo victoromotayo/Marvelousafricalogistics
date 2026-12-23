@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans</title>
+    <link rel="stylesheet" href="pricing.css">
+</head>
+<body>
+    <section class="pricing-section">
+        <h2>Choose Your Plan</h2>
+        <p class="section-subtitle">Select the package that fits your needs</p>
+        
+        <div class="pricing-plans">
+            <div class="plan">
+                <h3>Basic Plan</h3>
+                <div class="price">₦10,000</div>
+                <div class="billing">per month</div>
+                <ul class="features">
+                    <li>Core features included</li>
+                    <li>Basic support</li>
+                    <li>Limited resources</li>
+                </ul>
+                <a href="#basic-details" class="details-link">See what's included</a>
+                <a href="/signup?plan=basic" class="cta-button">Get Started Now</a>
+            </div>
+
+            <div class="plan featured">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Standard Plan</h3>
+                <div class="price">₦30,000</div>
+                <div class="billing">per month</div>
+                <ul class="features">
+                    <li>Advanced features</li>
+                    <li>Priority support</li>
+                    <li>Increased resources</li>
+                    <li>Analytics dashboard</li>
+                </ul>
+                <a href="#standard-details" class="details-link">See what's included</a>
+                <a href="/signup?plan=standard" class="cta-button">Get Started Now</a>
+            </div>
+
+            <div class="plan">
+                <h3>Custom Plan</h3>
+                <div class="price">Flexible Pricing</div>
+                <div class="billing">tailored to your needs</div>
+                <ul class="features">
+                    <li>Tailored solutions</li>
+                    <li>Enterprise-grade</li>
+                    <li>Dedicated support</li>
+                    <li>Custom integrations</li>
+                </ul>
+                <a href="#custom-details" class="details-link">Learn more</a>
+                <a href="/contact" class="cta-button">Request a Quote</a>
+            </div>
+        </div>
+
+        <!-- Plan Details Sections -->
+        <div id="basic-details" class="plan-details">
+            <h3>Basic Plan Details</h3>
+            <p>Our Basic Plan includes all the essential features to get you started:</p>
+            <ul>
+                <li>Access to core platform features</li>
+                <li>Email support with 48-hour response time</li>
+                <li>Up to 5 users</li>
+                <li>10GB storage</li>
+                <li>Basic analytics</li>
+            </ul>
+            <a href="#" class="close-details">Close</a>
+        </div>
+
+        <div id="standard-details" class="plan-details">
+            <h3>Standard Plan Details</h3>
+            <p>The Standard Plan offers enhanced capabilities for growing businesses:</p>
+            <ul>
+                <li>All Basic Plan features, plus:</li>
+                <li>Priority support with 24-hour response</li>
+                <li>Up to 25 users</li>
+                <li>100GB storage</li>
+                <li>Advanced analytics dashboard</li>
+                <li>API access</li>
+            </ul>
+            <a href="#" class="close-details">Close</a>
+        </div>
+
+        <div id="custom-details" class="plan-details">
+            <h3>Custom Plan Details</h3>
+            <p>Our Custom Plan is tailored to your specific business needs:</p>
+            <ul>
+                <li>All Standard Plan features</li>
+                <li>Fully customizable solution</li>
+                <li>Dedicated account manager</li>
+                <li>24/7 premium support</li>
+                <li>Custom integrations</li>
+                <li>Unlimited users</li>
+                <li>Scalable infrastructure</li>
+            </ul>
+            <p>Contact us for a personalized quote based on your requirements.</p>
+            <a href="#" class="close-details">Close</a>
+        </div>
+    </section>
+
+    <script src="pricing.js"></script>
+</body>
+</html>

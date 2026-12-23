@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Skills Selector</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .subheader {
+            margin-top: 10px;
+            font-weight: normal;
+        }
+        .skill-category {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .category-title {
+            color: #e67e22;
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .skill-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .skill-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .skill-option:hover {
+            background-color: #f0f7fd;
+            border-color: #e67e22;
+        }
+        .skill-option input {
+            margin-right: 10px;
+        }
+        .skill-option.selected {
+            background-color: #e1f0fa;
+            border-color: #e67e22;
+            font-weight: bold;
+        }
+        .contact-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .submit-btn {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #e67e22;
+        }
+        .counter {
+            text-align: right;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .success-message {
+            display: none;
+            background-color: #2ecc71;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Select Your Top 3 Skills</h1>
+        <p class="subheader">Identify your strongest areas of expertise in supply chain and logistics</p>
+    </div>
+
+    <form id="skillsForm" action="https://formsubmit.co/marvelousafricalogistics@gmail.com" method="POST">
+        <div class="skill-category">
+            <h2 class="category-title">1. Core Supply Chain & Logistics Skills</h2>
+            <div class="counter">Selected: <span id="count1">0</span>/3</div>
+            <div class="skill-options">
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Procurement & Vendor Management" data-category="1">
+                    Procurement & Vendor Management
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Inventory & Warehouse Management" data-category="1">
+                    Inventory & Warehouse Management
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Demand Planning & Forecasting" data-category="1">
+                    Demand Planning & Forecasting
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Transportation & Freight Management" data-category="1">
+                    Transportation & Freight Management
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Customs & Regulatory Compliance" data-category="1">
+                    Customs & Regulatory Compliance
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Risk Management" data-category="1">
+                    Risk Management
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Sustainability & ESG Compliance" data-category="1">
+                    Sustainability & ESG Compliance
+                </label>
+            </div>
+        </div>
+
+        <div class="skill-category">
+            <h2 class="category-title">2. Oil & Gas Logistics Skills</h2>
+            <div class="counter">Selected: <span id="count2">0</span>/3</div>
+            <div class="skill-options">
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Upstream Logistics" data-category="2">
+                    Upstream Logistics
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Midstream Logistics" data-category="2">
+                    Midstream Logistics
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Downstream Logistics" data-category="2">
+                    Downstream Logistics
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Pipeline & Terminal Operations" data-category="2">
+                    Pipeline & Terminal Operations
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Offshore Logistics" data-category="2">
+                    Offshore Logistics
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Bunkering & Fuel Management" data-category="2">
+                    Bunkering & Fuel Management
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="HSSE (Health, Safety, Security & Environment)" data-category="2">
+                    HSSE
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Hazardous Material (HAZMAT) Handling" data-category="2">
+                    HAZMAT Handling
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Logistics Cost Optimization" data-category="2">
+                    Logistics Cost Optimization
+                </label>
+            </div>
+        </div>
+
+        <div class="skill-category">
+            <h2 class="category-title">3. Maritime Transport & Port Operations Skills</h2>
+            <div class="counter">Selected: <span id="count3">0</span>/3</div>
+            <div class="skill-options">
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Vessel Operations & Management" data-category="3">
+                    Vessel Operations
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Port & Terminal Management" data-category="3">
+                    Port & Terminal Management
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Chartering & Freight Forwarding" data-category="3">
+                    Chartering & Freight
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Ship Chandling & Marine Services" data-category="3">
+                    Ship Chandling
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Container & Bulk Cargo Logistics" data-category="3">
+                    Cargo Logistics
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Maritime Insurance & Claims" data-category="3">
+                    Maritime Insurance
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Port Security & ISPS Code Compliance" data-category="3">
+                    Port Security
+                </label>
+            </div>
+        </div>
+
+        <div class="skill-category">
+            <h2 class="category-title">4. Technology & Digital Transformation Skills</h2>
+            <div class="counter">Selected: <span id="count4">0</span>/3</div>
+            <div class="skill-options">
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="ERP & Logistics Management Systems" data-category="4">
+                    ERP Systems
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="IoT & Real-Time Tracking" data-category="4">
+                    IoT & Tracking
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Blockchain in Supply Chain" data-category="4">
+                    Blockchain
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Data Analytics & Predictive Modelling" data-category="4">
+                    Data Analytics
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Automated Warehousing & Robotics" data-category="4">
+                    Warehouse Automation
+                </label>
+            </div>
+        </div>
+
+        <div class="skill-category">
+            <h2 class="category-title">5. Leadership & Soft Skills</h2>
+            <div class="counter">Selected: <span id="count5">0</span>/3</div>
+            <div class="skill-options">
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Negotiation & Contract Management" data-category="5">
+                    Negotiation
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Project Management" data-category="5">
+                    Project Management
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Crisis Management & Problem-Solving" data-category="5">
+                    Crisis Management
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Cross-Border Communication & Cultural Awareness" data-category="5">
+                    Cross-Border Comm
+                </label>
+                <label class="skill-option">
+                    <input type="checkbox" name="skills[]" value="Training & Workforce Development" data-category="5">
+                    Training & Development
+                </label>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Get In Touch</h2>
+            <p>Provide your email if you'd like us to follow up (optional)</p>
+            
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email">
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Additional Information (Optional):</label>
+                <input type="text" id="message" name="message" placeholder="Any specific questions or needs?">
+            </div>
+            
+            <input type="hidden" name="_cc" value="marvelousafricalogistics@gmail.com,omoladeomotayo01@gmail.com,eduvart01@gmail.com">
+            <button type="submit" class="submit-btn">Submit My Top Skills</button>
+            <div id="error-message" class="error"></div>
+        </div>
+    </form>
+
+    <div id="success-message" class="success-message">
+        <h2>Thank You!</h2>
+        <p>Your skills selection has been submitted successfully.</p>
+    </div>
+
+    <script>
+        // Track selected skills per category
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const category = this.dataset.category;
+                const checkboxesInCategory = document.querySelectorAll(`input[data-category="${category}"]:checked`);
+                const counter = document.getElementById(`count${category}`);
+                
+                // Update counter
+                counter.textContent = checkboxesInCategory.length;
+                
+                // Limit to 3 selections per category
+                if (checkboxesInCategory.length > 3) {
+                    this.checked = false;
+                    counter.textContent = 3;
+                    return;
+                }
+                
+                // Update visual selection state
+                this.parentElement.classList.toggle('selected', this.checked);
+            });
+        });
+        
+        // Form submission handling
+        document.getElementById('skillsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const errorElement = document.getElementById('error-message');
+            errorElement.textContent = '';
+            
+            // Validate at least one skill is selected
+            const selectedSkills = document.querySelectorAll('input[name="skills[]"]:checked');
+            if (selectedSkills.length === 0) {
+                errorElement.textContent = 'Please select at least one skill';
+                return;
+            }
+            
+            // Validate email if provided
+            const email = document.getElementById('email').value;
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errorElement.textContent = 'Please enter a valid email address';
+                return;
+            }
+            
+            // Here you would normally send the data to your server
+            // For demo purposes, we'll just show the success message
+            this.style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            
+            // In a real implementation, you would:
+            // 1. Collect form data
+            // 2. Send to your server endpoint
+            // 3. Handle response
+            // 4. Show success/error message
+        });
+    </script>
+</body>
+</html>

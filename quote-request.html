@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Quote - Talent Acquisition</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e67e22;
+            --text-color: #333;
+            --light-bg: #f5f6fa;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .quote-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .skill-category {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .skill-category h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        
+        .skill-option {
+            margin-bottom: 10px;
+        }
+        
+        .skill-option input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .submit-btn {
+            background: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 40px auto 0;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .location-levels {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .location-levels select {
+            flex: 1;
+        }
+
+        .price-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .price-summary h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .price-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid var(--secondary-color);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .payment-btn {
+            background: #0ab579;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .payment-btn:hover {
+            background: #089e6b;
+        }
+        
+        .price-hidden {
+            display: none;
+        }
+
+        .skill-category {
+            position: relative;
+        }
+        
+        .skill-limit {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .skill-limit.reached {
+            background: #dc3545;
+        }
+
+        .processing {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .quote-container {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .location-levels {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quote-container">
+        <h1>Talent Acquisition Request Form</h1>
+        <p class="subtitle">Complete this form to request candidates for your open positions</p>
+        
+        <form id="quoteForm" class="quote-form">
+            <!-- Section 1: Tell Us About Your Company -->
+            <div class="form-section">
+                <h2>1. Tell Us About Your Company</h2>
+                
+                <div class="form-group">
+                    <label for="company-name">Company Name *</label>
+                    <input type="text" id="company-name" name="company-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="company-address">Company Address *</label>
+                    <input type="text" id="company-address" name="company-address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="company-email">Company Email *</label>
+                    <input type="email" id="company-email" name="company-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-name">Your Name *</label>
+                    <input type="text" id="contact-name" name="contact-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Your Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="company-description">What does your company do? *</label>
+                    <textarea id="company-description" name="company-description" required></textarea>
+                </div>
+            </div>
+            
+            <!-- Section 2: Based on What You Need -->
+            <div class="form-section">
+                <h2>2. Based on What You Need</h2>
+                
+                <div class="form-group">
+                    <label for="job-type">What type of job? *</label>
+                    <select id="job-type" name="job-type" required>
+                        <option value="">Select job type</option>
+                        <option value="hybrid">Hybrid</option>
+                        <option value="remote">Remote</option>
+                        <option value="onsite">Onsite</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender-preference">Gender Preference</label>
+                    <select id="gender-preference" name="gender-preference">
+                        <option value="no-preference">No Preference</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experience">Years of Experience Required *</label>
+                    <select id="experience" name="experience" required>
+                        <option value="">Select years of experience</option>
+                        <option value="0-2">0-2 years</option>
+                        <option value="2-5">2-5 years</option>
+                        <option value="5-10">5-10 years</option>
+                        <option value="10+">10+ years</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Skills You're Looking For (Select max 3 from each category) *</label>
+                    <div class="skills-container">
+                        <!-- Category 1 -->
+                        <div class="skill-category">
+                            <h4>Core Supply Chain & Logistics Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill1" name="skills[]" value="Procurement & Vendor Management" data-category="1">
+                                <label for="skill1">Procurement & Vendor Management</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill2" name="skills[]" value="Inventory & Warehouse Management" data-category="1">
+                                <label for="skill2">Inventory & Warehouse Management</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill3" name="skills[]" value="Demand Planning & Forecasting" data-category="1">
+                                <label for="skill3">Demand Planning & Forecasting</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill4" name="skills[]" value="Transportation & Freight Management" data-category="1">
+                                <label for="skill4">Transportation & Freight Management</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill5" name="skills[]" value="Customs & Regulatory Compliance" data-category="1">
+                                <label for="skill5">Customs & Regulatory Compliance</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Category 2 -->
+                        <div class="skill-category">
+                            <h4>Oil & Gas Logistics Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill6" name="skills[]" value="Upstream Logistics" data-category="2">
+                                <label for="skill6">Upstream Logistics</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill7" name="skills[]" value="Midstream Logistics" data-category="2">
+                                <label for="skill7">Midstream Logistics</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill8" name="skills[]" value="Downstream Logistics" data-category="2">
+                                <label for="skill8">Downstream Logistics</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill9" name="skills[]" value="Pipeline & Terminal Operations" data-category="2">
+                                <label for="skill9">Pipeline & Terminal Operations</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Category 3 -->
+                        <div class="skill-category">
+                            <h4>Maritime Transport & Port Operations Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill10" name="skills[]" value="Vessel Operations & Management" data-category="3">
+                                <label for="skill10">Vessel Operations & Management</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill11" name="skills[]" value="Port & Terminal Management" data-category="3">
+                                <label for="skill11">Port & Terminal Management</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill12" name="skills[]" value="Chartering & Freight Forwarding" data-category="3">
+                                <label for="skill12">Chartering & Freight Forwarding</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Category 4 -->
+                        <div class="skill-category">
+                            <h4>Technology & Digital Transformation Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill13" name="skills[]" value="ERP & Logistics Management Systems" data-category="4">
+                                <label for="skill13">ERP & Logistics Management Systems</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill14" name="skills[]" value="IoT & Real-Time Tracking" data-category="4">
+                                <label for="skill14">IoT & Real-Time Tracking</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill15" name="skills[]" value="Blockchain in Supply Chain" data-category="4">
+                                <label for="skill15">Blockchain in Supply Chain</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Category 5 -->
+                        <div class="skill-category">
+                            <h4>Leadership & Soft Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill16" name="skills[]" value="Negotiation & Contract Management" data-category="5">
+                                <label for="skill16">Negotiation & Contract Management</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill17" name="skills[]" value="Project Management" data-category="5">
+                                <label for="skill17">Project Management</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill18" name="skills[]" value="Crisis Management & Problem-Solving" data-category="5">
+                                <label for="skill18">Crisis Management & Problem-Solving</label>
+                            </div>
+                        </div>
+
+    
+                        <!-- Category 6: Stevedoring Operations Skills -->
+                        <div class="skill-category">
+                            <h4>Stevedoring Operations Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill19" name="skills[]" value="Cargo Handling & Lashing Techniques" data-category="6">
+                                <label for="skill19">Cargo Handling & Lashing Techniques</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill20" name="skills[]" value="Use of Material Handling Equipment (MHE)" data-category="6">
+                                <label for="skill20">Use of Material Handling Equipment (MHE)</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill21" name="skills[]" value="Knowledge of Cargo Types" data-category="6">
+                                <label for="skill21">Knowledge of Cargo Types</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill22" name="skills[]" value="Berthing & Unberthing Support" data-category="6">
+                                <label for="skill22">Berthing & Unberthing Support</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill23" name="skills[]" value="Port & Terminal Safety Procedures" data-category="6">
+                                <label for="skill23">Port & Terminal Safety Procedures</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Category 7: Tanker Vessel Crew Skills -->
+                        <div class="skill-category">
+                            <h4>Tanker Vessel Crew Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill24" name="skills[]" value="Cargo Tank Operations" data-category="7">
+                                <label for="skill24">Cargo Tank Operations</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill25" name="skills[]" value="Oil/Gas Transfer Procedures" data-category="7">
+                                <label for="skill25">Oil/Gas Transfer Procedures</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill26" name="skills[]" value="Shipboard Firefighting & Safety" data-category="7">
+                                <label for="skill26">Shipboard Firefighting & Safety</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill27" name="skills[]" value="Pollution Prevention (MARPOL Compliance)" data-category="7">
+                                <label for="skill27">Pollution Prevention (MARPOL Compliance)</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Category 8: Tanker Truck Driving Skills -->
+                        <div class="skill-category">
+                            <h4>Tanker Truck Driving Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill28" name="skills[]" value="Tanker Truck Handling & Maneuvering" data-category="8">
+                                <label for="skill28">Tanker Truck Handling & Maneuvering</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill29" name="skills[]" value="HAZMAT Handling & Compliance" data-category="8">
+                                <label for="skill29">HAZMAT Handling & Compliance</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill30" name="skills[]" value="Loading/Offloading Procedures" data-category="8">
+                                <label for="skill30">Loading/Offloading Procedures</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill31" name="skills[]" value="Defensive & Safe Driving Techniques" data-category="8">
+                                <label for="skill31">Defensive & Safe Driving Techniques</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Category 9: Bike Last-Mile Delivery Skills -->
+                        <div class="skill-category">
+                            <h4>Bike Last-Mile Delivery Skills</h4>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill32" name="skills[]" value="Efficient Route Navigation" data-category="9">
+                                <label for="skill32">Efficient Route Navigation</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill33" name="skills[]" value="Time Management" data-category="9">
+                                <label for="skill33">Time Management</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill34" name="skills[]" value="Customer Service & Communication" data-category="9">
+                                <label for="skill34">Customer Service & Communication</label>
+                            </div>
+                            <div class="skill-option">
+                                <input type="checkbox" id="skill35" name="skills[]" value="Package Handling" data-category="9">
+                                <label for="skill35">Package Handling</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Candidate Location Preference *</label>
+                    <div class="location-levels">
+                        <select id="continent" name="continent" required>
+                            <option value="">Select Continent</option>
+                            <option value="africa">Africa</option>
+                            <option value="asia">Asia</option>
+                            <option value="europe">Europe</option>
+                            <option value="north-america">North America</option>
+                            <option value="south-america">South America</option>
+                            <option value="australia">Australia/Oceania</option>
+                        </select>
+                        <select id="country" name="country" required disabled>
+                            <option value="">Select Country</option>
+                            <!-- Countries will be populated via JavaScript -->
+                        </select>
+                        <select id="state" name="state" required disabled>
+                            <option value="">Select State/Region</option>
+                            <!-- States will be populated via JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="urgency">How quickly do you need the candidate? *</label>
+                    <select id="urgency" name="urgency" required>
+                        <option value="">Select timeline</option>
+                        <option value="1week">1 week</option>
+                        <option value="2weeks">2 weeks</option>
+                        <option value="3weeks">3 weeks</option>
+                        <option value="4weeks">4 weeks</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Section 3: What Do You Need Us to Do? -->
+            <div class="form-section">
+                <h2>3. What Do You Need Us to Do?</h2>
+                
+                <div class="form-group">
+                    <label>Selection Process *</label>
+                    <div class="skill-option">
+                        <input type="radio" id="process1" name="selection-process" value="interview-only" required>
+                        <label for="process1">Interview candidates and send you the recordings</label>
+                    </div>
+                    <div class="skill-option">
+                        <input type="radio" id="process2" name="selection-process" value="interview-exam">
+                        <label for="process2">Interview candidates and conduct substitute exams</label>
+                    </div>
+                    <div class="skill-option">
+                        <input type="radio" id="process3" name="selection-process" value="shortlist">
+                        <label for="process3">Provide 3 top candidates for you to choose from</label>
+                    </div>
+                    <div class="skill-option">
+                        <input type="radio" id="process4" name="selection-process" value="full-service">
+                        <label for="process4">Handle the entire selection process for you</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Additional Services</label>
+                    <div class="skill-option">
+                        <input type="checkbox" id="service1" name="services[]" value="onboarding">
+                        <label for="service1">Full onboarding process for the candidate</label>
+                    </div>
+                    <div class="skill-option">
+                        <input type="checkbox" id="service2" name="services[]" value="training">
+                        <label for="service2">1-2 free training sessions in their field before joining</label>
+                    </div>
+                    <div class="skill-option">
+                        <input type="checkbox" id="service3" name="services[]" value="guidance">
+                        <label for="service3">Guidance in making the final selection</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="additional-notes">Additional Notes or Special Requirements</label>
+                    <textarea id="additional-notes" name="additional-notes"></textarea>
+                </div>
+            </div>
+
+            <!--  price summary section  -->
+            <div class="price-summary">
+                <h3>Price Summary</h3>
+                <div id="jobTypePrice" class="price-item">
+                    <span>Job Type:</span>
+                    <span>₦0</span>
+                </div>
+                <div id="experiencePrice" class="price-item">
+                    <span>Experience Level:</span>
+                    <span>₦0</span>
+                </div>
+                <div id="skillsPrice" class="price-item">
+                    <span>Selected Skills:</span>
+                    <span>₦0</span>
+                </div>
+                <div id="locationPrice" class="price-item">
+                    <span>Location:</span>
+                    <span>₦0</span>
+                </div>
+                <div id="urgencyPrice" class="price-item">
+                    <span>Urgency:</span>
+                    <span>₦0</span>
+                </div>
+                <div id="servicePrice" class="price-item">
+                    <span>Service Level:</span>
+                    <span>₦0</span>
+                </div>
+                <div class="price-total">
+                    <span>Total Amount:</span>
+                    <span id="totalAmount">₦0</span>
+                </div>
+                
+                <button id="paystackBtn" class="payment-btn" disabled>
+                    Proceed to Payment
+                </button>
+                
+                <!-- Hidden fields for payment -->
+                <input type="hidden" id="totalAmountValue" name="total_amount" value="0">
+                <input type="hidden" id="email" name="email" value="">
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit Talent Request</button>
+            
+            <div id="successMessage" class="success-message">
+                <h3>Thank you for your request!</h3>
+                <p>We've received your talent acquisition request and will contact you within 24 hours with next steps.</p>
+            </div>
+        </form>
+    </div>
+
+    <div id="processingMessage" class="processing">
+        <p>Processing your request and preparing payment...</p>
+    </div>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+         document.addEventListener('DOMContentLoaded', function() {
+        // Pricing configuration
+        const pricing = {
+            jobType: {
+                'hybrid': 10000,
+                'remote': 5000,
+                'onsite': 20000
+            },
+            experience: {
+                '0-2': 5000,
+                '2-5': 10000,
+                '5-10': 15000,
+                '10+': 20000
+            },
+            skills: {
+                'category-1': 20000, // Core Supply Chain
+                'category-2': 20000, // Oil & Gas
+                'category-3': 20000, // Maritime
+                'category-4': 20000, // Technology
+                'category-5': 20000, // Leadership
+                'category-6': 20000, // Stevedoring
+                'category-7': 20000, // Tanker Vessel
+                'category-8': 20000, // Tanker Truck
+                'category-9': 20000  // Bike Delivery
+            },
+            location: {
+                'africa': 100000,
+                'asia': 300000,
+                'europe': 500000,
+                'north-america': 500000,
+                'south-america': 500000,
+                'australia': 500000
+            },
+            urgency: {
+                '1week': 45000,
+                '2weeks': 40000,
+                '3weeks': 30000,
+                '4weeks': 20000
+            },
+            service: {
+                'interview-only': 10000,
+                'interview-exam': 10000,
+                'shortlist': 10000,
+                'full-service': 30000
+            }
+        };
+
+        // Get form elements
+        const formEls = {
+            jobType: document.getElementById('job-type'),
+            experience: document.getElementById('experience'),
+            continent: document.getElementById('continent'),
+            country: document.getElementById('country'),
+            state: document.getElementById('state'),
+            urgency: document.getElementById('urgency'),
+            email: document.getElementById('company-email'),
+            paystackBtn: document.getElementById('paystackBtn'),
+            totalAmount: document.getElementById('totalAmount'),
+            totalAmountValue: document.getElementById('totalAmountValue'),
+            jobTypePrice: document.getElementById('jobTypePrice'),
+            experiencePrice: document.getElementById('experiencePrice'),
+            skillsPrice: document.getElementById('skillsPrice'),
+            locationPrice: document.getElementById('locationPrice'),
+            urgencyPrice: document.getElementById('urgencyPrice'),
+            servicePrice: document.getElementById('servicePrice'),
+            processingMessage: document.getElementById('processingMessage')
+        };
+
+        // Current prices
+        let currentPrices = {
+            jobType: 0,
+            experience: 0,
+            skills: 0,
+            location: 0,
+            urgency: 0,
+            service: 0
+        };
+
+        // Add skill limit indicators to each category
+        document.querySelectorAll('.skill-category').forEach(category => {
+            const categoryId = category.querySelector('input[type="checkbox"]')?.dataset.category;
+            if (categoryId) {
+                const limitEl = document.createElement('div');
+                limitEl.className = 'skill-limit';
+                limitEl.textContent = '0/3 selected';
+                limitEl.id = `limit-${categoryId}`;
+                category.insertBefore(limitEl, category.firstChild);
+            }
+        });
+
+        // Skill selection with limit enforcement
+        document.querySelectorAll('input[type="checkbox"][name="skills[]"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const category = this.dataset.category;
+                const checkedInCategory = document.querySelectorAll(`input[type="checkbox"][data-category="${category}"]:checked`);
+                const limitEl = document.getElementById(`limit-${category}`);
+                
+                if (checkedInCategory.length > 3) {
+                    this.checked = false;
+                    return;
+                }
+                
+                // Update limit display
+                limitEl.textContent = `${checkedInCategory.length}/3 selected`;
+                limitEl.classList.toggle('reached', checkedInCategory.length >= 3);
+                
+                // Calculate skills price
+                updateSkillsPrice();
+                updateTotal();
+            });
+        });
+
+        // Update skills price based on selected categories
+        function updateSkillsPrice() {
+            const selectedCategories = new Set();
+            document.querySelectorAll('input[type="checkbox"][name="skills[]"]:checked').forEach(cb => {
+                selectedCategories.add(cb.dataset.category);
+            });
+            
+            let skillsPrice = 0;
+            selectedCategories.forEach(cat => {
+                skillsPrice += pricing.skills[`category-${cat}`] || 0;
+            });
+            
+            currentPrices.skills = skillsPrice;
+            formEls.skillsPrice.innerHTML = `<span>Skills (${selectedCategories.size} categories):</span> <span>₦${skillsPrice.toLocaleString()}</span>`;
+        }
+
+        // Update total amount
+        function updateTotal() {
+            const total = Object.values(currentPrices).reduce((sum, price) => sum + price, 0);
+            formEls.totalAmount.textContent = `₦${total.toLocaleString()}`;
+            formEls.totalAmountValue.value = total;
+            
+            // Enable Paystack button if total > 0 and email is valid
+            const emailValid = formEls.email.value.includes('@');
+            formEls.paystackBtn.disabled = total <= 0 || !emailValid;
+        }
+
+        // Event listeners for price changes
+        formEls.jobType.addEventListener('change', function() {
+            const price = pricing.jobType[this.value] || 0;
+            currentPrices.jobType = price;
+            formEls.jobTypePrice.innerHTML = `<span>Job Type (${this.options[this.selectedIndex].text}):</span> <span>₦${price.toLocaleString()}</span>`;
+            updateTotal();
+        });
+
+        formEls.experience.addEventListener('change', function() {
+            const price = pricing.experience[this.value] || 0;
+            currentPrices.experience = price;
+            formEls.experiencePrice.innerHTML = `<span>Experience (${this.options[this.selectedIndex].text}):</span> <span>₦${price.toLocaleString()}</span>`;
+            updateTotal();
+        });
+
+        formEls.continent.addEventListener('change', function() {
+            const price = pricing.location[this.value] || 0;
+            currentPrices.location = price;
+            formEls.locationPrice.innerHTML = `<span>Location (${this.options[this.selectedIndex].text}):</span> <span>₦${price.toLocaleString()}</span>`;
+            updateTotal();
+        });
+
+        formEls.urgency.addEventListener('change', function() {
+            const price = pricing.urgency[this.value] || 0;
+            currentPrices.urgency = price;
+            formEls.urgencyPrice.innerHTML = `<span>Urgency (${this.options[this.selectedIndex].text}):</span> <span>₦${price.toLocaleString()}</span>`;
+            updateTotal();
+        });
+
+        document.querySelectorAll('input[name="selection-process"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    const price = pricing.service[this.value] || 0;
+                    currentPrices.service = price;
+                    const label = document.querySelector(`label[for="${this.id}"]`).textContent;
+                    formEls.servicePrice.innerHTML = `<span>Service (${label}):</span> <span>₦${price.toLocaleString()}</span>`;
+                    updateTotal();
+                }
+            });
+        });
+
+        // Email validation for Paystack button
+        formEls.email.addEventListener('input', updateTotal);
+
+        // Function to collect all form data
+        function collectFormData() {
+            const formData = new FormData(document.getElementById('quoteForm'));
+            const data = {};
+            
+            // Convert FormData to object
+            formData.forEach((value, key) => {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            });
+            
+            // Add calculated prices
+            data.pricing_breakdown = {
+                job_type: currentPrices.jobType,
+                experience: currentPrices.experience,
+                skills: currentPrices.skills,
+                location: currentPrices.location,
+                urgency: currentPrices.urgency,
+                service: currentPrices.service,
+                total: parseInt(formEls.totalAmountValue.value)
+            };
+            
+            return data;
+        }
+
+        // Function to send data to XAMPP server
+        async function sendToServer(data) {
+            try {
+                const response = await fetch('http://localhost/talent_request.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                return result;
+            } catch (error) {
+                console.error('Error:', error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Modified Paystack payment handler
+        formEls.paystackBtn.addEventListener('click', async function(e) {
+            e.preventDefault();
+            
+            // Show processing message
+            formEls.processingMessage.style.display = 'block';
+            
+            // Collect all form data
+            const formData = collectFormData();
+            
+            // First send data to server
+            const serverResponse = await sendToServer(formData);
+            
+            if (!serverResponse.success) {
+                alert('Error saving your request: ' + (serverResponse.error || 'Unknown error'));
+                formEls.processingMessage.style.display = 'none';
+                return;
+            }
+            
+            // Then proceed with Paystack payment
+            const amount = formEls.totalAmountValue.value * 100; // Convert to kobo
+            const email = formEls.email.value;
+            
+            const handler = PaystackPop.setup({
+                key: 'pk_test_your_paystack_key', // Replace with your Paystack public key
+                email: email,
+                amount: amount,
+                currency: 'NGN',
+                ref: 'TA' + Math.floor(Math.random() * 1000000000 + 1),
+                metadata: {
+                    custom_fields: [
+                        {
+                            display_name: "Request ID",
+                            variable_name: "request_id",
+                            value: serverResponse.request_id || 'N/A'
+                        }
+                    ]
+                },
+                callback: function(response) {
+                    // On successful payment, update the server
+                    fetch('http://localhost/update_payment.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            request_id: serverResponse.request_id,
+                            payment_reference: response.reference,
+                            status: 'success'
+                        })
+                    }).then(() => {
+                        alert('Payment complete! Reference: ' + response.reference);
+                        window.location.href = 'success.html'; // Redirect to success page
+                    });
+                },
+                onClose: function() {
+                    // Update server on payment window close
+                    fetch('http://localhost/update_payment.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            request_id: serverResponse.request_id,
+                            status: 'cancelled'
+                        })
+                    }).then(() => {
+                        formEls.processingMessage.style.display = 'none';
+                        alert('Payment window closed');
+                    });
+                }
+            });
+            
+            handler.openIframe();
+        });
+
+        // Paystack payment integration
+        formEls.paystackBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const amount = formEls.totalAmountValue.value * 100; // Convert to kobo
+                const email = formEls.email.value;
+                
+                const handler = PaystackPop.setup({
+                    key: 'pk_test_a04e18890eceb7e5708ee83889ef3bc6f9576c76', // Replace with your Paystack public key
+                    email: email,
+                    amount: amount,
+                    currency: 'NGN',
+                    ref: 'TA' + Math.floor(Math.random() * 1000000000 + 1),
+                    callback: function(response) {
+                        alert('Payment complete! Reference: ' + response.reference);
+                        // Submit the form after successful payment
+                        document.getElementById('quoteForm').submit();
+                    },
+                    onClose: function() {
+                        alert('Payment window closed');
+                    }
+                });
+                
+                handler.openIframe();
+            });
+
+        // Location hierarchy (country/state)
+        const countryData = {
+            africa: ['Nigeria', 'South Africa', 'Kenya', 'Ghana', 'Egypt'],
+            asia: ['China', 'India', 'Japan', 'Singapore', 'UAE'],
+            europe: ['UK', 'Germany', 'France', 'Netherlands', 'Spain'],
+            'north-america': ['USA', 'Canada', 'Mexico'],
+            'south-america': ['Brazil', 'Argentina', 'Chile'],
+            australia: ['Australia', 'New Zealand']
+        };
+
+        const stateData = {
+            nigeria: ['Lagos', 'Abuja', 'Rivers', 'Kano', 'Delta'],
+            ghana: ['Accra', 'Kumasi', 'Ashanti', 'Western'],
+            usa: ['California', 'Texas', 'New York', 'Florida'],
+            uk: ['England', 'Scotland', 'Wales', 'Northern Ireland']
+        };
+
+        formEls.continent.addEventListener('change', function() {
+            formEls.country.innerHTML = '<option value="">Select Country</option>';
+            formEls.state.innerHTML = '<option value="">Select State/Region</option>';
+            formEls.state.disabled = true;
+            
+            if (this.value) {
+                formEls.country.disabled = false;
+                countryData[this.value].forEach(country => {
+                    const option = document.createElement('option');
+                    option.value = country.toLowerCase().replace(' ', '-');
+                    option.textContent = country;
+                    formEls.country.appendChild(option);
+                });
+            } else {
+                formEls.country.disabled = true;
+            }
+        });
+
+        formEls.country.addEventListener('change', function() {
+            formEls.state.innerHTML = '<option value="">Select State/Region</option>';
+            
+            if (this.value) {
+                formEls.state.disabled = false;
+                const states = stateData[this.value];
+                if (states) {
+                    states.forEach(state => {
+                        const option = document.createElement('option');
+                        option.value = state.toLowerCase().replace(' ', '-');
+                        option.textContent = state;
+                        formEls.state.appendChild(option);
+                    });
+                }
+            } else {
+                formEls.state.disabled = true;
+            }
+        });
+    });
+    </script>
+</body>
+</html>
